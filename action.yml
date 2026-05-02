@@ -1,0 +1,69 @@
+name: Run Baltamatica Tests
+description: Run Baltamatica tests and optionally produce JUnit, coverage, and HTML reports.
+author: Baltamatica
+
+inputs:
+  project:
+    description: Path to a Baltamatica project root.
+    required: false
+    default: "."
+  test-path:
+    description: File or folder containing tests.
+    required: false
+    default: ""
+  test-results-junit:
+    description: Path for a JUnit XML test results file.
+    required: false
+    default: ""
+  code-coverage-cobertura:
+    description: Path for a Cobertura XML coverage report.
+    required: false
+    default: ""
+  report:
+    description: Path for an HTML test report.
+    required: false
+    default: ""
+  use-parallel:
+    description: Run tests in parallel when supported by Baltamatica.
+    required: false
+    default: "false"
+  startup-options:
+    description: Additional CLI options passed before the test command.
+    required: false
+    default: "-nodesktop"
+  additional-arguments:
+    description: Additional arguments appended to the Baltamatica test command.
+    required: false
+    default: ""
+  working-directory:
+    description: Working directory for the Baltamatica process.
+    required: false
+    default: "."
+  log-file:
+    description: Path to write combined stdout and stderr.
+    required: false
+    default: ""
+  executable:
+    description: Baltamatica executable name or path. Defaults to baltamatica from PATH.
+    required: false
+    default: ""
+
+outputs:
+  exit-code:
+    description: Baltamatica process exit code.
+  log-file:
+    description: Path to the execution log, when requested.
+  test-results-junit:
+    description: Path to the generated JUnit XML test results file, when requested.
+  code-coverage-cobertura:
+    description: Path to the generated Cobertura XML coverage file, when requested.
+  report:
+    description: Path to the generated HTML report, when requested.
+
+runs:
+  using: node24
+  main: dist/index.js
+
+branding:
+  icon: check-circle
+  color: blue

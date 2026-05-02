@@ -1,0 +1,3 @@
+* @baltamatica-actions/maintainers
+/src/ @baltamatica-actions/action-runtime
+/action.yml @baltamatica-actions/action-runtime
